@@ -2,7 +2,7 @@
 
 # Vault — operations
 
-Accessor: `client.Vault` · Source: `src/Paypal/Api/Vault.cs` · 6 operations
+Accessor: `client.Vault` · Source: `src/PayPalServerSdk/Api/Vault.cs` · 6 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
@@ -13,15 +13,15 @@ Accessor: `client.Vault` · Source: `src/Paypal/Api/Vault.cs` · 6 operations
   - required: `Body`
 - **Returns**: `PaymentTokenResponse`
 - **Error**: `ApiException<CreatePaymentTokenError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 403, 404, 422, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `CreatePaymentTokenRequest` | `src/Paypal/Requests/Vault/CreatePaymentTokenRequest.cs` |
-| `PaymentTokenRequest` | `src/Paypal/Models/PaymentTokenRequest.cs` |
-| `PaymentTokenResponse` | `src/Paypal/Models/PaymentTokenResponse.cs` |
-| `CreatePaymentTokenError` | `src/Paypal/Errors/CreatePaymentTokenError.cs` |
-| `Error` | `src/Paypal/Models/Error.cs` |
+| `CreatePaymentTokenRequest` | `src/PayPalServerSdk/Requests/Vault/CreatePaymentTokenRequest.cs` |
+| `PaymentTokenRequest` | `src/PayPalServerSdk/Models/PaymentTokenRequest.cs` |
+| `PaymentTokenResponse` | `src/PayPalServerSdk/Models/PaymentTokenResponse.cs` |
+| `CreatePaymentTokenError` | `src/PayPalServerSdk/Errors/CreatePaymentTokenError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### CreateSetupToken
 
@@ -30,15 +30,15 @@ Accessor: `client.Vault` · Source: `src/Paypal/Api/Vault.cs` · 6 operations
   - required: `Body`
 - **Returns**: `SetupTokenResponse`
 - **Error**: `ApiException<CreateSetupTokenError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 403, 422, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 403, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `CreateSetupTokenRequest` | `src/Paypal/Requests/Vault/CreateSetupTokenRequest.cs` |
-| `SetupTokenRequest` | `src/Paypal/Models/SetupTokenRequest.cs` |
-| `SetupTokenResponse` | `src/Paypal/Models/SetupTokenResponse.cs` |
-| `CreateSetupTokenError` | `src/Paypal/Errors/CreateSetupTokenError.cs` |
-| `Error` | `src/Paypal/Models/Error.cs` |
+| `CreateSetupTokenRequest` | `src/PayPalServerSdk/Requests/Vault/CreateSetupTokenRequest.cs` |
+| `SetupTokenRequest` | `src/PayPalServerSdk/Models/SetupTokenRequest.cs` |
+| `SetupTokenResponse` | `src/PayPalServerSdk/Models/SetupTokenResponse.cs` |
+| `CreateSetupTokenError` | `src/PayPalServerSdk/Errors/CreateSetupTokenError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### DeletePaymentToken
 
@@ -47,13 +47,13 @@ Accessor: `client.Vault` · Source: `src/Paypal/Api/Vault.cs` · 6 operations
   - required: `Id`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<DeletePaymentTokenError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 403, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `DeletePaymentTokenRequest` | `src/Paypal/Requests/Vault/DeletePaymentTokenRequest.cs` |
-| `DeletePaymentTokenError` | `src/Paypal/Errors/DeletePaymentTokenError.cs` |
-| `Error` | `src/Paypal/Models/Error.cs` |
+| `DeletePaymentTokenRequest` | `src/PayPalServerSdk/Requests/Vault/DeletePaymentTokenRequest.cs` |
+| `DeletePaymentTokenError` | `src/PayPalServerSdk/Errors/DeletePaymentTokenError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### GetPaymentToken
 
@@ -62,14 +62,14 @@ Accessor: `client.Vault` · Source: `src/Paypal/Api/Vault.cs` · 6 operations
   - required: `Id`
 - **Returns**: `PaymentTokenResponse`
 - **Error**: `ApiException<GetPaymentTokenError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [403, 404, 422, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `GetPaymentTokenRequest` | `src/Paypal/Requests/Vault/GetPaymentTokenRequest.cs` |
-| `PaymentTokenResponse` | `src/Paypal/Models/PaymentTokenResponse.cs` |
-| `GetPaymentTokenError` | `src/Paypal/Errors/GetPaymentTokenError.cs` |
-| `Error` | `src/Paypal/Models/Error.cs` |
+| `GetPaymentTokenRequest` | `src/PayPalServerSdk/Requests/Vault/GetPaymentTokenRequest.cs` |
+| `PaymentTokenResponse` | `src/PayPalServerSdk/Models/PaymentTokenResponse.cs` |
+| `GetPaymentTokenError` | `src/PayPalServerSdk/Errors/GetPaymentTokenError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### GetSetupToken
 
@@ -78,14 +78,14 @@ Accessor: `client.Vault` · Source: `src/Paypal/Api/Vault.cs` · 6 operations
   - required: `Id`
 - **Returns**: `SetupTokenResponse`
 - **Error**: `ApiException<GetSetupTokenError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [403, 404, 422, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `GetSetupTokenRequest` | `src/Paypal/Requests/Vault/GetSetupTokenRequest.cs` |
-| `SetupTokenResponse` | `src/Paypal/Models/SetupTokenResponse.cs` |
-| `GetSetupTokenError` | `src/Paypal/Errors/GetSetupTokenError.cs` |
-| `Error` | `src/Paypal/Models/Error.cs` |
+| `GetSetupTokenRequest` | `src/PayPalServerSdk/Requests/Vault/GetSetupTokenRequest.cs` |
+| `SetupTokenResponse` | `src/PayPalServerSdk/Models/SetupTokenResponse.cs` |
+| `GetSetupTokenError` | `src/PayPalServerSdk/Errors/GetSetupTokenError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### ListCustomerPaymentTokens
 
@@ -95,12 +95,12 @@ Accessor: `client.Vault` · Source: `src/Paypal/Api/Vault.cs` · 6 operations
 - **Query params (wire ← C#)**: `customer_id` ← `CustomerId`, `page_size` ← `PageSize`, `page` ← `Page`, `total_required` ← `TotalRequired`
 - **Returns**: `CustomerVaultPaymentTokensResponse`
 - **Error**: `ApiException<ListCustomerPaymentTokensError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 403, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `ListCustomerPaymentTokensRequest` | `src/Paypal/Requests/Vault/ListCustomerPaymentTokensRequest.cs` |
-| `CustomerVaultPaymentTokensResponse` | `src/Paypal/Models/CustomerVaultPaymentTokensResponse.cs` |
-| `ListCustomerPaymentTokensError` | `src/Paypal/Errors/ListCustomerPaymentTokensError.cs` |
-| `Error` | `src/Paypal/Models/Error.cs` |
+| `ListCustomerPaymentTokensRequest` | `src/PayPalServerSdk/Requests/Vault/ListCustomerPaymentTokensRequest.cs` |
+| `CustomerVaultPaymentTokensResponse` | `src/PayPalServerSdk/Models/CustomerVaultPaymentTokensResponse.cs` |
+| `ListCustomerPaymentTokensError` | `src/PayPalServerSdk/Errors/ListCustomerPaymentTokensError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 

@@ -2,7 +2,7 @@
 
 # TransactionSearch — operations
 
-Accessor: `client.TransactionSearch` · Source: `src/Paypal/Api/TransactionSearch.cs` · 2 operations
+Accessor: `client.TransactionSearch` · Source: `src/PayPalServerSdk/Api/TransactionSearch.cs` · 2 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
@@ -13,14 +13,14 @@ Accessor: `client.TransactionSearch` · Source: `src/Paypal/Api/TransactionSearc
 - **Query params (wire ← C#)**: `as_of_time` ← `AsOfTime`, `currency_code` ← `CurrencyCode`
 - **Returns**: `BalancesResponse`
 - **Error**: `ApiException<SearchBalancesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetDefaultError(out DefaultError)` [400, 403, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetDefaultError([NotNullWhen(true)] out DefaultError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `SearchBalancesRequest` | `src/Paypal/Requests/TransactionSearch/SearchBalancesRequest.cs` |
-| `BalancesResponse` | `src/Paypal/Models/BalancesResponse.cs` |
-| `SearchBalancesError` | `src/Paypal/Errors/SearchBalancesError.cs` |
-| `DefaultError` | `src/Paypal/Models/DefaultError.cs` |
+| `SearchBalancesRequest` | `src/PayPalServerSdk/Requests/TransactionSearch/SearchBalancesRequest.cs` |
+| `BalancesResponse` | `src/PayPalServerSdk/Models/BalancesResponse.cs` |
+| `SearchBalancesError` | `src/PayPalServerSdk/Errors/SearchBalancesError.cs` |
+| `DefaultError` | `src/PayPalServerSdk/Models/DefaultError.cs` |
 
 ### SearchTransactions
 
@@ -33,6 +33,6 @@ Accessor: `client.TransactionSearch` · Source: `src/Paypal/Api/TransactionSearc
 
 | Type | Source |
 | --- | --- |
-| `SearchTransactionsRequest` | `src/Paypal/Requests/TransactionSearch/SearchTransactionsRequest.cs` |
-| `SearchResponse` | `src/Paypal/Models/SearchResponse.cs` |
+| `SearchTransactionsRequest` | `src/PayPalServerSdk/Requests/TransactionSearch/SearchTransactionsRequest.cs` |
+| `SearchResponse` | `src/PayPalServerSdk/Models/SearchResponse.cs` |
 
