@@ -57,6 +57,32 @@ public sealed class Subscriptions
             cancellationToken);
 
     /// <summary>
+    /// Activate plan
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="ActivateBillingPlanError"/> instance.</returns>
+    /// <remarks>
+    /// Activates a plan, by ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, ActivateBillingPlanError>> ActivateBillingPlanAsResult(ActivateBillingPlanRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/billing/plans/{id}/activate"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            ActivateBillingPlanError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Activate subscription
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -84,6 +110,32 @@ public sealed class Subscriptions
             cancellationToken);
 
     /// <summary>
+    /// Activate subscription
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="ActivateSubscriptionError"/> instance.</returns>
+    /// <remarks>
+    /// Activates the subscription.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, ActivateSubscriptionError>> ActivateSubscriptionAsResult(ActivateSubscriptionOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/billing/subscriptions/{id}/activate"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            VoidResponse.Instance,
+            ActivateSubscriptionError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Cancel subscription
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -98,6 +150,32 @@ public sealed class Subscriptions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/billing/subscriptions/{id}/cancel"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            VoidResponse.Instance,
+            CancelSubscriptionError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Cancel subscription
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="CancelSubscriptionError"/> instance.</returns>
+    /// <remarks>
+    /// Cancels the subscription.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, CancelSubscriptionError>> CancelSubscriptionAsResult(CancelSubscriptionOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/billing/subscriptions/{id}/cancel"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -141,6 +219,35 @@ public sealed class Subscriptions
             cancellationToken);
 
     /// <summary>
+    /// Capture authorized payment on subscription
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SubscriptionTransactionDetails"/> of <see cref="CaptureSubscriptionError"/> instance.</returns>
+    /// <remarks>
+    /// Captures an authorized payment from the subscriber on the subscription.
+    /// </remarks>
+    public Task<ApiResult<SubscriptionTransactionDetails, CaptureSubscriptionError>> CaptureSubscriptionAsResult(CaptureSubscriptionOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/billing/subscriptions/{id}/capture"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("PayPal-Request-Id", request.PayPalRequestId),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<SubscriptionTransactionDetails>(),
+            CaptureSubscriptionError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create plan
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -155,6 +262,36 @@ public sealed class Subscriptions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/billing/plans"),
+            [],
+            [],
+            [
+                new HeaderParam("Prefer", request.Prefer),
+                new HeaderParam("PayPal-Request-Id", request.PayPalRequestId),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<BillingPlan>(),
+            CreateBillingPlanError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Create plan
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BillingPlan"/> of <see cref="CreateBillingPlanError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a plan that defines pricing and billing cycle details for subscriptions.
+    /// </remarks>
+    public Task<ApiResult<BillingPlan, CreateBillingPlanError>> CreateBillingPlanAsResult(CreateBillingPlanRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/billing/plans"),
             [],
             [],
@@ -204,6 +341,37 @@ public sealed class Subscriptions
             cancellationToken);
 
     /// <summary>
+    /// Create subscription
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Subscription"/> of <see cref="CreateSubscriptionError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a subscription.
+    /// </remarks>
+    public Task<ApiResult<Subscription, CreateSubscriptionError>> CreateSubscriptionAsResult(CreateSubscriptionOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/billing/subscriptions"),
+            [],
+            [],
+            [
+                new HeaderParam("Prefer", request.Prefer),
+                new HeaderParam("PayPal-Request-Id", request.PayPalRequestId),
+                new HeaderParam("PayPal-Client-Metadata-Id", request.PayPalClientMetadataId),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<Subscription>(),
+            CreateSubscriptionError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Deactivate plan
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -218,6 +386,32 @@ public sealed class Subscriptions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/billing/plans/{id}/deactivate"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeactivateBillingPlanError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Deactivate plan
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeactivateBillingPlanError"/> instance.</returns>
+    /// <remarks>
+    /// Deactivates a plan, by ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeactivateBillingPlanError>> DeactivateBillingPlanAsResult(DeactivateBillingPlanRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/billing/plans/{id}/deactivate"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -258,6 +452,32 @@ public sealed class Subscriptions
             cancellationToken);
 
     /// <summary>
+    /// Show plan details
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BillingPlan"/> of <see cref="GetBillingPlanError"/> instance.</returns>
+    /// <remarks>
+    /// Shows details for a plan, by ID.
+    /// </remarks>
+    public Task<ApiResult<BillingPlan, GetBillingPlanError>> GetBillingPlanAsResult(GetBillingPlanRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/billing/plans/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<BillingPlan>(),
+            GetBillingPlanError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Show subscription details
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -272,6 +492,32 @@ public sealed class Subscriptions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/billing/subscriptions/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [new Param("fields", request.Fields)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<Subscription>(),
+            GetSubscriptionError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Show subscription details
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Subscription"/> of <see cref="GetSubscriptionError"/> instance.</returns>
+    /// <remarks>
+    /// Shows details for a subscription, by ID.
+    /// </remarks>
+    public Task<ApiResult<Subscription, GetSubscriptionError>> GetSubscriptionAsResult(GetSubscriptionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/billing/subscriptions/{id}"),
             [new TemplateParam("id", request.Id)],
             [new Param("fields", request.Fields)],
@@ -317,6 +563,37 @@ public sealed class Subscriptions
             cancellationToken);
 
     /// <summary>
+    /// List plans
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PlanCollection"/> of <see cref="ListBillingPlansError"/> instance.</returns>
+    /// <remarks>
+    /// Lists billing plans.
+    /// </remarks>
+    public Task<ApiResult<PlanCollection, ListBillingPlansError>> ListBillingPlansAsResult(ListBillingPlansRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/billing/plans"),
+            [],
+            [
+                new Param("product_id", request.ProductId),
+                new Param("page_size", request.PageSize),
+                new Param("page", request.Page),
+                new Param("total_required", request.TotalRequired),
+            ],
+            [new HeaderParam("Prefer", request.Prefer)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<PlanCollection>(),
+            ListBillingPlansError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List transactions for subscription
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -331,6 +608,32 @@ public sealed class Subscriptions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/billing/subscriptions/{id}/transactions"),
+            [new TemplateParam("id", request.Id)],
+            [new Param("start_time", request.StartTime), new Param("end_time", request.EndTime)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<TransactionsList>(),
+            ListSubscriptionTransactionsError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List transactions for subscription
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TransactionsList"/> of <see cref="ListSubscriptionTransactionsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists transactions for a subscription.
+    /// </remarks>
+    public Task<ApiResult<TransactionsList, ListSubscriptionTransactionsError>> ListSubscriptionTransactionsAsResult(ListSubscriptionTransactionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/billing/subscriptions/{id}/transactions"),
             [new TemplateParam("id", request.Id)],
             [new Param("start_time", request.StartTime), new Param("end_time", request.EndTime)],
@@ -382,6 +685,43 @@ public sealed class Subscriptions
             cancellationToken);
 
     /// <summary>
+    /// List subscriptions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SubscriptionCollection"/> of <see cref="ListSubscriptionsError"/> instance.</returns>
+    /// <remarks>
+    /// List all subscriptions for merchant account.
+    /// </remarks>
+    public Task<ApiResult<SubscriptionCollection, ListSubscriptionsError>> ListSubscriptionsAsResult(ListSubscriptionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/billing/subscriptions"),
+            [],
+            [
+                new Param("plan_ids", request.PlanIds),
+                new Param("statuses", request.Statuses),
+                new Param("created_after", request.CreatedAfter),
+                new Param("created_before", request.CreatedBefore),
+                new Param("status_updated_before", request.StatusUpdatedBefore),
+                new Param("status_updated_after", request.StatusUpdatedAfter),
+                new Param("filter", request.Filter),
+                new Param("page_size", request.PageSize),
+                new Param("page", request.Page),
+                new Param("customer_ids", request.CustomerIds, SerializationFormat.Csv),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<SubscriptionCollection>(),
+            ListSubscriptionsError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update plan
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -396,6 +736,32 @@ public sealed class Subscriptions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/billing/plans/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            VoidResponse.Instance,
+            PatchBillingPlanError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update plan
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="PatchBillingPlanError"/> instance.</returns>
+    /// <remarks>
+    /// Updates a plan with the <c>CREATED</c> or <c>ACTIVE</c> status. For an <c>INACTIVE</c> plan, you can make only status updates. You can patch these attributes and objects: Attribute or object Operations description replace payment_preferences.auto_bill_outstanding replace taxes.percentage replace payment_preferences.payment_failure_threshold replace payment_preferences.setup_fee replace payment_preferences.setup_fee_failure_action replace name replace
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, PatchBillingPlanError>> PatchBillingPlanAsResult(PatchBillingPlanRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/billing/plans/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -436,6 +802,32 @@ public sealed class Subscriptions
             cancellationToken);
 
     /// <summary>
+    /// Update subscription
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="PatchSubscriptionError"/> instance.</returns>
+    /// <remarks>
+    /// Updates a subscription which could be in ACTIVE or SUSPENDED status. You can override plan level default attributes by providing customised values for plan path in the patch request. You cannot update attributes that have already completed (Example - trial cycles can’t be updated if completed). Once overridden, changes to plan resource will not impact subscription. Any price update will not impact billing cycles within next 10 days (Applicable only for subscriptions funded by PayPal account). Following are the fields eligible for patch. Attribute or object Operations billing_info.outstanding_balance replace custom_id add,replace plan.billing_cycles[@sequence==n]. pricing_scheme.fixed_price add,replace plan.billing_cycles[@sequence==n]. pricing_scheme.tiers replace plan.billing_cycles[@sequence==n]. total_cycles replace plan.payment_preferences. auto_bill_outstanding replace plan.payment_preferences. payment_failure_threshold replace plan.taxes.inclusive add,replace plan.taxes.percentage add,replace shipping_amount add,replace start_time replace subscriber.shipping_address add,replace subscriber.payment_source (for subscriptions funded by card payments) replace
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, PatchSubscriptionError>> PatchSubscriptionAsResult(PatchSubscriptionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/billing/subscriptions/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            VoidResponse.Instance,
+            PatchSubscriptionError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Revise plan or quantity of subscription
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -450,6 +842,32 @@ public sealed class Subscriptions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/billing/subscriptions/{id}/revise"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ModifySubscriptionResponse>(),
+            ReviseSubscriptionError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Revise plan or quantity of subscription
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ModifySubscriptionResponse"/> of <see cref="ReviseSubscriptionError"/> instance.</returns>
+    /// <remarks>
+    /// Updates the quantity of the product or service in a subscription. You can also use this method to switch the plan and update the <c>shipping_amount</c>, <c>shipping_address</c> values for the subscription. This type of update requires the buyer's consent.
+    /// </remarks>
+    public Task<ApiResult<ModifySubscriptionResponse, ReviseSubscriptionError>> ReviseSubscriptionAsResult(ReviseSubscriptionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/billing/subscriptions/{id}/revise"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -490,6 +908,32 @@ public sealed class Subscriptions
             cancellationToken);
 
     /// <summary>
+    /// Suspend subscription
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="SuspendSubscriptionError"/> instance.</returns>
+    /// <remarks>
+    /// Suspends the subscription.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, SuspendSubscriptionError>> SuspendSubscriptionAsResult(SuspendSubscriptionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/billing/subscriptions/{id}/suspend"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            VoidResponse.Instance,
+            SuspendSubscriptionError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update pricing
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -504,6 +948,32 @@ public sealed class Subscriptions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/billing/plans/{id}/update-pricing-schemes"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            VoidResponse.Instance,
+            UpdateBillingPlanPricingSchemesError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update pricing
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="UpdateBillingPlanPricingSchemesError"/> instance.</returns>
+    /// <remarks>
+    /// Updates pricing for a plan. For example, you can update a regular billing cycle from $5 per month to $7 per month.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, UpdateBillingPlanPricingSchemesError>> UpdateBillingPlanPricingSchemesAsResult(UpdateBillingPlanPricingSchemesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/billing/plans/{id}/update-pricing-schemes"),
             [new TemplateParam("id", request.Id)],
             [],

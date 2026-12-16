@@ -12,6 +12,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Signature**: `ActivateBillingPlan(ActivateBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ActivateBillingPlanError>> ActivateBillingPlanAsResult(ActivateBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ActivateBillingPlanError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [401, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Signature**: `ActivateSubscription(ActivateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ActivateSubscriptionError>> ActivateSubscriptionAsResult(ActivateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ActivateSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [400, 401, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Signature**: `CancelSubscription(CancelSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CancelSubscriptionError>> CancelSubscriptionAsResult(CancelSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [400, 401, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -59,6 +62,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Signature**: `CaptureSubscription(CaptureSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `SubscriptionTransactionDetails`
+- **Result**: `Task<ApiResult<SubscriptionTransactionDetails, CaptureSubscriptionError>> CaptureSubscriptionAsResult(CaptureSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CaptureSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [400, 401, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,6 +79,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Auth**: `options.Oauth2`
 - **Signature**: `CreateBillingPlan(CreateBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BillingPlan`
+- **Result**: `Task<ApiResult<BillingPlan, CreateBillingPlanError>> CreateBillingPlanAsResult(CreateBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateBillingPlanError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [400, 401, 403, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -91,6 +96,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Auth**: `options.Oauth2`
 - **Signature**: `CreateSubscription(CreateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `Subscription`
+- **Result**: `Task<ApiResult<Subscription, CreateSubscriptionError>> CreateSubscriptionAsResult(CreateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [400, 401, 403, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -108,6 +114,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Signature**: `DeactivateBillingPlan(DeactivateBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeactivateBillingPlanError>> DeactivateBillingPlanAsResult(DeactivateBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeactivateBillingPlanError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [401, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -123,6 +130,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Signature**: `GetBillingPlan(GetBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `BillingPlan`
+- **Result**: `Task<ApiResult<BillingPlan, GetBillingPlanError>> GetBillingPlanAsResult(GetBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetBillingPlanError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -140,6 +148,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
   - required: `Id`
 - **Query params (wire ← C#)**: `fields` ← `Fields`
 - **Returns**: `Subscription`
+- **Result**: `Task<ApiResult<Subscription, GetSubscriptionError>> GetSubscriptionAsResult(GetSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -156,6 +165,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Signature**: `ListBillingPlans(ListBillingPlansRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `product_id` ← `ProductId`, `page_size` ← `PageSize`, `page` ← `Page`, `total_required` ← `TotalRequired`
 - **Returns**: `PlanCollection`
+- **Result**: `Task<ApiResult<PlanCollection, ListBillingPlansError>> ListBillingPlansAsResult(ListBillingPlansRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListBillingPlansError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -173,6 +183,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
   - required: `Id`, `StartTime`, `EndTime`
 - **Query params (wire ← C#)**: `start_time` ← `StartTime`, `end_time` ← `EndTime`
 - **Returns**: `TransactionsList`
+- **Result**: `Task<ApiResult<TransactionsList, ListSubscriptionTransactionsError>> ListSubscriptionTransactionsAsResult(ListSubscriptionTransactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSubscriptionTransactionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -189,6 +200,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Signature**: `ListSubscriptions(ListSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `plan_ids` ← `PlanIds`, `statuses` ← `Statuses`, `created_after` ← `CreatedAfter`, `created_before` ← `CreatedBefore`, `status_updated_before` ← `StatusUpdatedBefore`, `status_updated_after` ← `StatusUpdatedAfter`, `filter` ← `Filter`, `page_size` ← `PageSize`, `page` ← `Page`, `customer_ids` ← `CustomerIds` (comma-separated)
 - **Returns**: `SubscriptionCollection`
+- **Result**: `Task<ApiResult<SubscriptionCollection, ListSubscriptionsError>> ListSubscriptionsAsResult(ListSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSubscriptionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -205,6 +217,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Signature**: `PatchBillingPlan(PatchBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PatchBillingPlanError>> PatchBillingPlanAsResult(PatchBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchBillingPlanError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [400, 401, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -221,6 +234,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Signature**: `PatchSubscription(PatchSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PatchSubscriptionError>> PatchSubscriptionAsResult(PatchSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [400, 401, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -237,6 +251,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Signature**: `ReviseSubscription(ReviseSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ModifySubscriptionResponse`
+- **Result**: `Task<ApiResult<ModifySubscriptionResponse, ReviseSubscriptionError>> ReviseSubscriptionAsResult(ReviseSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReviseSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [400, 401, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -254,6 +269,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Signature**: `SuspendSubscription(SuspendSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SuspendSubscriptionError>> SuspendSubscriptionAsResult(SuspendSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SuspendSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [400, 401, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -270,6 +286,7 @@ Accessor: `client.Subscriptions` · Source: `src/PayPalServerSdk/Api/Subscriptio
 - **Signature**: `UpdateBillingPlanPricingSchemes(UpdateBillingPlanPricingSchemesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateBillingPlanPricingSchemesError>> UpdateBillingPlanPricingSchemesAsResult(UpdateBillingPlanPricingSchemesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateBillingPlanPricingSchemesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionError([NotNullWhen(true)] out SubscriptionError? value)` [400, 401, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

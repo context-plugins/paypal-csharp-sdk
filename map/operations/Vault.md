@@ -12,6 +12,7 @@ Accessor: `client.Vault` · Source: `src/PayPalServerSdk/Api/Vault.cs` · 6 oper
 - **Signature**: `CreatePaymentToken(CreatePaymentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `PaymentTokenResponse`
+- **Result**: `Task<ApiResult<PaymentTokenResponse, CreatePaymentTokenError>> CreatePaymentTokenAsResult(CreatePaymentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePaymentTokenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Vault` · Source: `src/PayPalServerSdk/Api/Vault.cs` · 6 oper
 - **Signature**: `CreateSetupToken(CreateSetupTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `SetupTokenResponse`
+- **Result**: `Task<ApiResult<SetupTokenResponse, CreateSetupTokenError>> CreateSetupTokenAsResult(CreateSetupTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSetupTokenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 403, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Vault` · Source: `src/PayPalServerSdk/Api/Vault.cs` · 6 oper
 - **Signature**: `DeletePaymentToken(DeletePaymentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeletePaymentTokenError>> DeletePaymentTokenAsResult(DeletePaymentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePaymentTokenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.Vault` · Source: `src/PayPalServerSdk/Api/Vault.cs` · 6 oper
 - **Signature**: `GetPaymentToken(GetPaymentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `PaymentTokenResponse`
+- **Result**: `Task<ApiResult<PaymentTokenResponse, GetPaymentTokenError>> GetPaymentTokenAsResult(GetPaymentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPaymentTokenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.Vault` · Source: `src/PayPalServerSdk/Api/Vault.cs` · 6 oper
 - **Signature**: `GetSetupToken(GetSetupTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `SetupTokenResponse`
+- **Result**: `Task<ApiResult<SetupTokenResponse, GetSetupTokenError>> GetSetupTokenAsResult(GetSetupTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSetupTokenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -94,6 +99,7 @@ Accessor: `client.Vault` · Source: `src/PayPalServerSdk/Api/Vault.cs` · 6 oper
   - required: `CustomerId`
 - **Query params (wire ← C#)**: `customer_id` ← `CustomerId`, `page_size` ← `PageSize`, `page` ← `Page`, `total_required` ← `TotalRequired`
 - **Returns**: `CustomerVaultPaymentTokensResponse`
+- **Result**: `Task<ApiResult<CustomerVaultPaymentTokensResponse, ListCustomerPaymentTokensError>> ListCustomerPaymentTokensAsResult(ListCustomerPaymentTokensRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCustomerPaymentTokensError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

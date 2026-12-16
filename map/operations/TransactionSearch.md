@@ -12,6 +12,7 @@ Accessor: `client.TransactionSearch` · Source: `src/PayPalServerSdk/Api/Transac
 - **Signature**: `SearchBalances(SearchBalancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `as_of_time` ← `AsOfTime`, `currency_code` ← `CurrencyCode`
 - **Returns**: `BalancesResponse`
+- **Result**: `Task<ApiResult<BalancesResponse, SearchBalancesError>> SearchBalancesAsResult(SearchBalancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchBalancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDefaultError([NotNullWhen(true)] out DefaultError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.TransactionSearch` · Source: `src/PayPalServerSdk/Api/Transac
   - required: `StartDate`, `EndDate`
 - **Query params (wire ← C#)**: `start_date` ← `StartDate`, `end_date` ← `EndDate`, `transaction_id` ← `TransactionId`, `transaction_type` ← `TransactionType`, `transaction_status` ← `TransactionStatus`, `transaction_amount` ← `TransactionAmount`, `transaction_currency` ← `TransactionCurrency`, `payment_instrument_type` ← `PaymentInstrumentType`, `store_id` ← `StoreId`, `terminal_id` ← `TerminalId`, `fields` ← `Fields`, `balance_affecting_records_only` ← `BalanceAffectingRecordsOnly`, `page_size` ← `PageSize`, `page` ← `Page`
 - **Returns**: `SearchResponse`
+- **Result**: `Task<ApiResult<SearchResponse, RawError>> SearchTransactionsAsResult(SearchTransactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

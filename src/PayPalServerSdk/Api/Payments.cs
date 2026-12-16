@@ -63,6 +63,38 @@ public sealed class Payments
             cancellationToken);
 
     /// <summary>
+    /// Capture authorized payment
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CapturedPayment"/> of <see cref="CaptureAuthorizedPaymentError"/> instance.</returns>
+    /// <remarks>
+    /// Captures an authorized payment, by ID.
+    /// </remarks>
+    public Task<ApiResult<CapturedPayment, CaptureAuthorizedPaymentError>> CaptureAuthorizedPaymentAsResult(CaptureAuthorizedPaymentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/payments/authorizations/{authorization_id}/capture"),
+            [new TemplateParam("authorization_id", request.AuthorizationId)],
+            [],
+            [
+                new HeaderParam("PayPal-Mock-Response", request.PayPalMockResponse),
+                new HeaderParam("PayPal-Request-Id", request.PayPalRequestId),
+                new HeaderParam("Prefer", request.Prefer),
+                new HeaderParam("PayPal-Auth-Assertion", request.PayPalAuthAssertion),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CapturedPayment>(),
+            CaptureAuthorizedPaymentError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Show details for authorized payment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -77,6 +109,35 @@ public sealed class Payments
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/payments/authorizations/{authorization_id}"),
+            [new TemplateParam("authorization_id", request.AuthorizationId)],
+            [],
+            [
+                new HeaderParam("PayPal-Mock-Response", request.PayPalMockResponse),
+                new HeaderParam("PayPal-Auth-Assertion", request.PayPalAuthAssertion),
+            ],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<PaymentAuthorization>(),
+            GetAuthorizedPaymentError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Show details for authorized payment
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PaymentAuthorization"/> of <see cref="GetAuthorizedPaymentError"/> instance.</returns>
+    /// <remarks>
+    /// Shows details for an authorized payment, by ID.
+    /// </remarks>
+    public Task<ApiResult<PaymentAuthorization, GetAuthorizedPaymentError>> GetAuthorizedPaymentAsResult(GetAuthorizedPaymentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/payments/authorizations/{authorization_id}"),
             [new TemplateParam("authorization_id", request.AuthorizationId)],
             [],
@@ -120,6 +181,32 @@ public sealed class Payments
             cancellationToken);
 
     /// <summary>
+    /// Show captured payment details
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CapturedPayment"/> of <see cref="GetCapturedPaymentError"/> instance.</returns>
+    /// <remarks>
+    /// Shows details for a captured payment, by ID.
+    /// </remarks>
+    public Task<ApiResult<CapturedPayment, GetCapturedPaymentError>> GetCapturedPaymentAsResult(GetCapturedPaymentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/payments/captures/{capture_id}"),
+            [new TemplateParam("capture_id", request.CaptureId)],
+            [],
+            [new HeaderParam("PayPal-Mock-Response", request.PayPalMockResponse)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CapturedPayment>(),
+            GetCapturedPaymentError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Show refund details
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -150,6 +237,35 @@ public sealed class Payments
             cancellationToken);
 
     /// <summary>
+    /// Show refund details
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Refund"/> of <see cref="GetRefundError"/> instance.</returns>
+    /// <remarks>
+    /// Shows details for a refund, by ID.
+    /// </remarks>
+    public Task<ApiResult<Refund, GetRefundError>> GetRefundAsResult(GetRefundRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/payments/refunds/{refund_id}"),
+            [new TemplateParam("refund_id", request.RefundId)],
+            [],
+            [
+                new HeaderParam("PayPal-Mock-Response", request.PayPalMockResponse),
+                new HeaderParam("PayPal-Auth-Assertion", request.PayPalAuthAssertion),
+            ],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<Refund>(),
+            GetRefundError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Reauthorize authorized payment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -164,6 +280,37 @@ public sealed class Payments
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/payments/authorizations/{authorization_id}/reauthorize"),
+            [new TemplateParam("authorization_id", request.AuthorizationId)],
+            [],
+            [
+                new HeaderParam("PayPal-Request-Id", request.PayPalRequestId),
+                new HeaderParam("Prefer", request.Prefer),
+                new HeaderParam("PayPal-Auth-Assertion", request.PayPalAuthAssertion),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<PaymentAuthorization>(),
+            ReauthorizePaymentError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Reauthorize authorized payment
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PaymentAuthorization"/> of <see cref="ReauthorizePaymentError"/> instance.</returns>
+    /// <remarks>
+    /// Reauthorizes an authorized PayPal account payment, by ID. To ensure that funds are still available, reauthorize a payment after its initial three-day honor period expires. Within the 29-day authorization period, you can issue multiple re-authorizations after the honor period expires. If 30 days have transpired since the date of the original authorization, you must create an authorized payment instead of reauthorizing the original authorized payment. A reauthorized payment itself has a new honor period of three days. You can reauthorize an authorized payment from 4 to 29 days after the 3-day honor period. The allowed amount depends on context and geography, for example in US it is up to 115% of the original authorized amount, not to exceed an increase of $75 USD. Supports only the <c>amount</c> request parameter.
+    /// </remarks>
+    public Task<ApiResult<PaymentAuthorization, ReauthorizePaymentError>> ReauthorizePaymentAsResult(ReauthorizePaymentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/payments/authorizations/{authorization_id}/reauthorize"),
             [new TemplateParam("authorization_id", request.AuthorizationId)],
             [],
@@ -215,6 +362,38 @@ public sealed class Payments
             cancellationToken);
 
     /// <summary>
+    /// Refund captured payment
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Refund"/> of <see cref="RefundCapturedPaymentError"/> instance.</returns>
+    /// <remarks>
+    /// Refunds a captured payment, by ID. For a full refund, include an empty payload in the JSON request body. For a partial refund, include an amount object in the JSON request body.
+    /// </remarks>
+    public Task<ApiResult<Refund, RefundCapturedPaymentError>> RefundCapturedPaymentAsResult(RefundCapturedPaymentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/payments/captures/{capture_id}/refund"),
+            [new TemplateParam("capture_id", request.CaptureId)],
+            [],
+            [
+                new HeaderParam("PayPal-Mock-Response", request.PayPalMockResponse),
+                new HeaderParam("PayPal-Request-Id", request.PayPalRequestId),
+                new HeaderParam("Prefer", request.Prefer),
+                new HeaderParam("PayPal-Auth-Assertion", request.PayPalAuthAssertion),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<Refund>(),
+            RefundCapturedPaymentError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Void authorized payment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -229,6 +408,38 @@ public sealed class Payments
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/payments/authorizations/{authorization_id}/void"),
+            [new TemplateParam("authorization_id", request.AuthorizationId)],
+            [],
+            [
+                new HeaderParam("PayPal-Mock-Response", request.PayPalMockResponse),
+                new HeaderParam("PayPal-Auth-Assertion", request.PayPalAuthAssertion),
+                new HeaderParam("PayPal-Request-Id", request.PayPalRequestId),
+                new HeaderParam("Prefer", request.Prefer),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            JsonResponse.Create<PaymentAuthorization>(),
+            VoidPaymentError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Void authorized payment
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PaymentAuthorization"/> of <see cref="VoidPaymentError"/> instance.</returns>
+    /// <remarks>
+    /// Voids, or cancels, an authorized payment, by ID. You cannot void an authorized payment that has been fully captured.
+    /// </remarks>
+    public Task<ApiResult<PaymentAuthorization, VoidPaymentError>> VoidPaymentAsResult(VoidPaymentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/payments/authorizations/{authorization_id}/void"),
             [new TemplateParam("authorization_id", request.AuthorizationId)],
             [],

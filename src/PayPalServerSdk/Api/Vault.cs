@@ -60,6 +60,35 @@ public sealed class Vault
             cancellationToken);
 
     /// <summary>
+    /// Create payment token for a given payment source
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PaymentTokenResponse"/> of <see cref="CreatePaymentTokenError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a Payment Token from the given payment source and adds it to the Vault of the associated customer.
+    /// </remarks>
+    public Task<ApiResult<PaymentTokenResponse, CreatePaymentTokenError>> CreatePaymentTokenAsResult(CreatePaymentTokenRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/vault/payment-tokens"),
+            [],
+            [],
+            [
+                new HeaderParam("PayPal-Request-Id", request.PayPalRequestId),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<PaymentTokenResponse>(),
+            CreatePaymentTokenError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create a setup token
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -74,6 +103,35 @@ public sealed class Vault
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v3/vault/setup-tokens"),
+            [],
+            [],
+            [
+                new HeaderParam("PayPal-Request-Id", request.PayPalRequestId),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<SetupTokenResponse>(),
+            CreateSetupTokenError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Create a setup token
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SetupTokenResponse"/> of <see cref="CreateSetupTokenError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a Setup Token from the given payment source and adds it to the Vault of the associated customer.
+    /// </remarks>
+    public Task<ApiResult<SetupTokenResponse, CreateSetupTokenError>> CreateSetupTokenAsResult(CreateSetupTokenRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v3/vault/setup-tokens"),
             [],
             [],
@@ -117,6 +175,32 @@ public sealed class Vault
             cancellationToken);
 
     /// <summary>
+    /// Delete payment token
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeletePaymentTokenError"/> instance.</returns>
+    /// <remarks>
+    /// Delete the payment token associated with the payment token id.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeletePaymentTokenError>> DeletePaymentTokenAsResult(DeletePaymentTokenRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/vault/payment-tokens/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeletePaymentTokenError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Retrieve a payment token
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -131,6 +215,32 @@ public sealed class Vault
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v3/vault/payment-tokens/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<PaymentTokenResponse>(),
+            GetPaymentTokenError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Retrieve a payment token
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PaymentTokenResponse"/> of <see cref="GetPaymentTokenError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a readable representation of vaulted payment source associated with the payment token id.
+    /// </remarks>
+    public Task<ApiResult<PaymentTokenResponse, GetPaymentTokenError>> GetPaymentTokenAsResult(GetPaymentTokenRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v3/vault/payment-tokens/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -171,6 +281,32 @@ public sealed class Vault
             cancellationToken);
 
     /// <summary>
+    /// Retrieve a setup token
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SetupTokenResponse"/> of <see cref="GetSetupTokenError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a readable representation of temporarily vaulted payment source associated with the setup token id.
+    /// </remarks>
+    public Task<ApiResult<SetupTokenResponse, GetSetupTokenError>> GetSetupTokenAsResult(GetSetupTokenRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v3/vault/setup-tokens/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<SetupTokenResponse>(),
+            GetSetupTokenError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List all payment tokens
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -185,6 +321,37 @@ public sealed class Vault
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v3/vault/payment-tokens"),
+            [],
+            [
+                new Param("customer_id", request.CustomerId),
+                new Param("page_size", request.PageSize),
+                new Param("page", request.Page),
+                new Param("total_required", request.TotalRequired),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CustomerVaultPaymentTokensResponse>(),
+            ListCustomerPaymentTokensError.Response,
+            _auth.Oauth2,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List all payment tokens
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CustomerVaultPaymentTokensResponse"/> of <see cref="ListCustomerPaymentTokensError"/> instance.</returns>
+    /// <remarks>
+    /// Returns all payment tokens for a customer.
+    /// </remarks>
+    public Task<ApiResult<CustomerVaultPaymentTokensResponse, ListCustomerPaymentTokensError>> ListCustomerPaymentTokensAsResult(ListCustomerPaymentTokensRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v3/vault/payment-tokens"),
             [],
             [
